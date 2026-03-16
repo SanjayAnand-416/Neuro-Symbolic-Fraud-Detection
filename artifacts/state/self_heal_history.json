@@ -1,0 +1,146 @@
+[
+  {
+    "timestamp": "2026-03-14T15:08:03.201585Z",
+    "failure_type": "unknown",
+    "action": "no_repair_available",
+    "success": false,
+    "stage": "static_backbone",
+    "exception_message": "unsupported operand type(s) for /: 'str' and 'str'",
+    "retry_count": 0
+  },
+  {
+    "timestamp": "2026-03-14T18:35:21.809240Z",
+    "failure_type": "unknown",
+    "action": "no_repair_available",
+    "success": false,
+    "stage": "interval_localization",
+    "exception_message": "unsupported type for timedelta days component: numpy.int64",
+    "retry_count": 0
+  },
+  {
+    "timestamp": "2026-03-15T07:14:07.927206Z",
+    "failure_type": "unknown",
+    "action": "no_repair_available",
+    "success": false,
+    "stage": "interval_localization",
+    "exception_message": "[Errno 60] Operation timed out",
+    "retry_count": 0
+  },
+  {
+    "timestamp": "2026-03-15T16:28:19.737557Z",
+    "failure_type": "corrupt_cache",
+    "action": "delete_cache_rerun",
+    "success": true,
+    "stage": "data_audit",
+    "exception_message": "Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.",
+    "retry_count": 1
+  },
+  {
+    "timestamp": "2026-03-15T16:28:19.867126Z",
+    "failure_type": "corrupt_cache",
+    "action": "delete_cache_rerun",
+    "success": true,
+    "stage": "data_audit",
+    "exception_message": "Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.",
+    "retry_count": 2
+  },
+  {
+    "timestamp": "2026-03-15T16:28:19.893412Z",
+    "failure_type": "corrupt_cache",
+    "action": "delete_cache_rerun",
+    "success": true,
+    "stage": "data_audit",
+    "exception_message": "Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.",
+    "retry_count": 3
+  },
+  {
+    "timestamp": "2026-03-15T16:28:19.910113Z",
+    "failure_type": "corrupt_cache",
+    "action": "retries_exhausted",
+    "success": false,
+    "stage": "data_audit",
+    "exception_message": "Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.",
+    "retry_count": 3
+  },
+  {
+    "timestamp": "2026-03-15T16:29:25.655468Z",
+    "failure_type": "corrupt_cache",
+    "action": "delete_cache_rerun",
+    "success": true,
+    "stage": "static_backbone",
+    "exception_message": "Could not open Parquet input source '<Buffer>': Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.",
+    "retry_count": 1
+  },
+  {
+    "timestamp": "2026-03-15T16:29:25.704533Z",
+    "failure_type": "corrupt_cache",
+    "action": "delete_cache_rerun",
+    "success": true,
+    "stage": "static_backbone",
+    "exception_message": "Could not open Parquet input source '<Buffer>': Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.",
+    "retry_count": 2
+  },
+  {
+    "timestamp": "2026-03-15T16:29:25.824332Z",
+    "failure_type": "corrupt_cache",
+    "action": "delete_cache_rerun",
+    "success": true,
+    "stage": "static_backbone",
+    "exception_message": "Could not open Parquet input source '<Buffer>': Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.",
+    "retry_count": 3
+  },
+  {
+    "timestamp": "2026-03-15T16:29:25.846210Z",
+    "failure_type": "corrupt_cache",
+    "action": "retries_exhausted",
+    "success": false,
+    "stage": "static_backbone",
+    "exception_message": "Could not open Parquet input source '<Buffer>': Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.",
+    "retry_count": 3
+  },
+  {
+    "timestamp": "2026-03-15T16:33:02.732632Z",
+    "failure_type": "corrupt_cache",
+    "action": "delete_cache_rerun",
+    "success": true,
+    "stage": "interval_localization",
+    "exception_message": "Could not open Parquet input source '<Buffer>': Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.",
+    "retry_count": 1
+  },
+  {
+    "timestamp": "2026-03-15T16:33:06.773153Z",
+    "failure_type": "corrupt_cache",
+    "action": "delete_cache_rerun",
+    "success": true,
+    "stage": "interval_localization",
+    "exception_message": "Could not open Parquet input source '<Buffer>': Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.",
+    "retry_count": 2
+  },
+  {
+    "timestamp": "2026-03-15T16:33:26.896503Z",
+    "failure_type": "corrupt_cache",
+    "action": "delete_cache_rerun",
+    "success": true,
+    "stage": "interval_localization",
+    "exception_message": "Could not open Parquet input source '<Buffer>': Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.",
+    "retry_count": 3
+  },
+  {
+    "timestamp": "2026-03-15T16:34:14.345540Z",
+    "failure_type": "corrupt_cache",
+    "action": "retries_exhausted",
+    "success": false,
+    "stage": "interval_localization",
+    "exception_message": "Could not open Parquet input source '<Buffer>': Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.",
+    "retry_count": 3
+  },
+  {
+    "timestamp": "2026-03-15T16:47:34.582386Z",
+    "failure_type": "unknown",
+    "action": "no_repair_available",
+    "success": false,
+    "stage": "interval_localization",
+    "exception_message": "'HydraLogger' object has no attribute 'warning'",
+    "retry_count": 0
+  }
+]

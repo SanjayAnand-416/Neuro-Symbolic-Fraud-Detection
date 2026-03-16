@@ -1,0 +1,15 @@
+duckdb
+pandas
+numpy
+scikit-learn
+lightgbm
+xgboost
+catboost
+networkx
+pyarrow
+pyyaml
+matplotlib
+seaborn
+tqdm
+scipy
+torch

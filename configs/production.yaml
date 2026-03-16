@@ -1,0 +1,114 @@
+seed: 42
+reference_date: "2025-06-30"
+n_folds: 5
+
+paths:
+  base_dir: "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi"
+  artifacts: "hydra_mulenet/artifacts"
+  raw_data: "data/raw"
+  transactions: "data/raw/transactions"
+
+rh_exclude:
+  - was_frozen
+  - is_frozen
+  - ever_frozen
+  - freeze_duration
+  - frozen_x_passthrough
+  - frozen_x_structuring
+  - frozen_x_spike
+  - account_status_enc
+  - days_since_kyc
+  - branch_turnover
+  - branch_asset_size
+  - avg_monthly_cp
+  - weekend_txn_pct
+  - customer_pin
+
+adversarial_validation:
+  enabled: true
+  n_estimators: 200
+  max_depth: 3
+  auto_exclude_threshold: 0.60
+
+confident_learning:
+  lgb_n_estimators: 800
+  lgb_learning_rate: 0.03
+  lgb_num_leaves: 63
+  lgb_max_depth: 7
+  lgb_threshold_pos: 0.10
+  lgb_threshold_neg: 0.92
+  lr_threshold_pos: 0.15
+  lr_threshold_neg: 0.85
+  noise_weight: 0.1
+
+models:
+  lgb_high_cap:
+    type: lightgbm
+    n_estimators: 1200
+    learning_rate: 0.02
+    num_leaves: 63
+    max_depth: 7
+    min_child_samples: 50
+    subsample: 0.8
+    colsample_bytree: 0.75
+    reg_alpha: 1.0
+    reg_lambda: 5.0
+    scale_pos_weight: 35.0
+    early_stopping: 80
+
+  lgb_regularized:
+    type: lightgbm
+    n_estimators: 900
+    learning_rate: 0.025
+    num_leaves: 31
+    max_depth: 6
+    min_child_samples: 80
+    subsample: 0.7
+    colsample_bytree: 0.65
+    reg_alpha: 5.0
+    reg_lambda: 15.0
+    scale_pos_weight: 35.0
+    early_stopping: 80
+
+  lgb_deep:
+    type: lightgbm
+    n_estimators: 1000
+    learning_rate: 0.02
+    num_leaves: 127
+    max_depth: 8
+    min_child_samples: 60
+    subsample: 0.75
+    colsample_bytree: 0.5
+    reg_alpha: 2.0
+    reg_lambda: 8.0
+    scale_pos_weight: 35.0
+    early_stopping: 80
+
+  catboost:
+    type: catboost
+    iterations: 800
+    learning_rate: 0.03
+    depth: 6
+    l2_leaf_reg: 5.0
+    auto_class_weights: Balanced
+    early_stopping: 80
+
+blending:
+  inner_cv_folds: 3
+  weight_step: 0.05
+  min_weight: 0.05
+  min_improvement_over_average: 0.005
+
+calibration:
+  holdout_fold: 0
+  method: isotonic
+  y_min: 0.001
+  y_max: 0.999
+
+windows:
+  blank_threshold: 0.05
+  conservative_threshold: 0.30
+  offset_grid_start: 0
+  offset_grid_end: 200
+  offset_grid_step: 5
+  ref_end: "2025-06-30T23:59:59"

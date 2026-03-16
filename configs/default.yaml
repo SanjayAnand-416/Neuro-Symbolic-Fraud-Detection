@@ -1,0 +1,129 @@
+seed: 42
+pipeline_name: "HYDRA-MuleNet"
+pipeline_version: "1.0.0"
+
+data:
+  base_path: "."
+  raw_path: "data/raw"
+  artifacts_path: "hydra_mulenet/artifacts"
+  logs_path: "hydra_mulenet/logs"
+  reference_date: "2025-06-30"
+  duckdb_threads: 4
+  duckdb_memory: "8GB"
+  chunk_size: 5000
+
+features:
+  lookback_days: 120
+  max_events: 200
+  calendar_features: 72
+  event_features: 28
+  graph_min_shared_cp: 2
+  graph_max_cp_frequency: 100
+  graph_pagerank_alpha: 0.85
+  graph_betweenness_k: 500
+
+training:
+  n_folds: 5
+  pos_weight: 35.0
+
+  static:
+    lgb_n_estimators: 900
+    lgb_learning_rate: 0.02
+    lgb_num_leaves: 63
+    lgb_max_depth: 7
+    lgb_min_child_samples: 50
+    lgb_subsample: 0.8
+    lgb_colsample_bytree: 0.8
+    lgb_reg_alpha: 1.0
+    lgb_reg_lambda: 5.0
+    lgb_early_stopping: 50
+    xgb_n_estimators: 420
+    xgb_learning_rate: 0.03
+    xgb_max_depth: 6
+    cb_iterations: 420
+    cb_learning_rate: 0.03
+    cb_depth: 6
+    blend_weights: [0.5, 0.3, 0.2]
+
+  temporal:
+    hidden_dim: 64
+    n_heads: 4
+    epochs: 8
+    batch_size: 128
+    learning_rate: 0.0005
+    weight_decay: 0.0001
+    tcn_kernels: [3, 5, 7]
+    dropout: 0.2
+    weak_label_halflife: 14
+    loss_weights:
+      account: 1.0
+      daily: 0.5
+      start: 0.3
+      end: 0.3
+
+  event:
+    hidden_dim: 64
+    n_layers: 2
+    epochs: 8
+    batch_size: 128
+    learning_rate: 0.0005
+    dropout: 0.2
+
+  graph:
+    n_estimators: 600
+    num_leaves: 31
+    max_depth: 5
+    learning_rate: 0.03
+
+  rh_shield:
+    suspicion_weights: [0.35, 0.25, 0.20, 0.20]
+    soft_label_strength: 0.5
+    adaptive_weight_floor: 0.3
+    denoising_threshold: 0.05
+    denoising_n_models: 3
+
+fusion:
+  n_estimators: 600
+  num_leaves: 31
+  max_depth: 6
+  learning_rate: 0.015
+  calibration_methods: ["identity", "isotonic", "platt", "temperature", "gamma_0.4", "gamma_0.6"]
+  selection_weights:
+    auc: 0.30
+    f1: 1.00
+    stability: 0.25
+    threshold_iqr_penalty: 0.50
+  threshold_plateau_tolerance: 0.005
+
+localization:
+  min_window: 3
+  max_window: 35
+  duration_penalty: 0.03
+  gap_merge_days: 5
+  confidence_threshold: 0.3
+  smoothing_window: 7
+  smoothing_polyorder: 2
+  curve_weights:
+    heuristic: 0.10
+    daily_neural: 0.50
+    event_neural: 0.25
+    start_prob: 0.08
+    end_prob: 0.07
+
+optimization:
+  n_iterations: 50
+  objective_weights:
+    auc: 1.0
+    f1: 1.0
+    iou: 0.5
+    worst_group_penalty: 0.3
+
+pipeline:
+  max_retries: 3
+  skip_self_supervised: true
+  enable_temporal_pytorch: true
+  enable_event_pytorch: true
+  enable_networkx: true
+  enable_xgboost: true
+  enable_catboost: true
+  safe_mode: false

@@ -1,0 +1,116 @@
+{
+  "data_audit::data_audit.json": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/cache/data_audit.json",
+    "checksum": "bc809981df28e02ce8bb04974fdb7a2dffb047b119994b7bf0e4380f7df715fa",
+    "created_at": "2026-03-15T16:46:54.211381Z",
+    "stage": "data_audit"
+  },
+  "canonical_data_model::master_account_table.parquet": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/features/master_account_table.parquet",
+    "checksum": "4be9a2e102eb4fe4a4a2223fa9432345e4ebd97c9210a0e413afbe9fe8510fec",
+    "created_at": "2026-03-15T16:29:11.570029Z",
+    "stage": "canonical_data_model"
+  },
+  "leakage_safe_splits::fold_assignments.parquet": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/cache/fold_assignments.parquet",
+    "checksum": "ff9a988136e5aae90ad38b7507087caca1c708134002eb13261fe51b91c073a2",
+    "created_at": "2026-03-15T16:47:28.272365Z",
+    "stage": "leakage_safe_splits"
+  },
+  "static_backbone::static_oof.parquet": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/oof/static_oof.parquet",
+    "checksum": "04c51fb9b15dc1b8e5d9931005bf44af728e239ff6848e2fcb3de128233e7bbf",
+    "created_at": "2026-03-15T16:31:38.073403Z",
+    "stage": "static_backbone"
+  },
+  "static_backbone::static_test.parquet": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/preds/static_test.parquet",
+    "checksum": "cfa9f8455de3ea1635b2ab885e0b8ca032932c15d01cfbd5d3989a53076d7337",
+    "created_at": "2026-03-15T16:31:38.074825Z",
+    "stage": "static_backbone"
+  },
+  "daily_temporal::temporal_oof.parquet": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/oof/temporal_oof.parquet",
+    "checksum": "b8faf2beff14b191e68c44a41c29f7b673fabadd34fb3c8bd6e6487bfa938ec0",
+    "created_at": "2026-03-15T16:31:38.106895Z",
+    "stage": "daily_temporal"
+  },
+  "daily_temporal::temporal_test.parquet": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/preds/temporal_test.parquet",
+    "checksum": "d4d62d735873ffd9bedeac326df0155d8806c9f04ca624d259fe225d0a542286",
+    "created_at": "2026-03-15T16:31:38.108487Z",
+    "stage": "daily_temporal"
+  },
+  "fusion_calibration::fusion_oof.parquet": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/oof/fusion_oof.parquet",
+    "checksum": "5f05bf5a7d00cd40ce2b31f63428b5f9f1dfc35f0ef10f3516c40d2950dfef37",
+    "created_at": "2026-03-15T16:31:38.143026Z",
+    "stage": "fusion_calibration"
+  },
+  "fusion_calibration::fusion_test.parquet": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/preds/fusion_test.parquet",
+    "checksum": "f8ca6990b3996d2a9f962865995ef274186dce380c5cdd4ed0e3de361e506f08",
+    "created_at": "2026-03-15T16:31:38.145243Z",
+    "stage": "fusion_calibration"
+  },
+  "interval_localization::test_windows.parquet": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/preds/test_windows.parquet",
+    "checksum": "06d5ed99392a802d6aaac8054d885b5af9a78507b03b597eee79c739f31336cc",
+    "created_at": "2026-03-15T12:57:40.137918Z",
+    "stage": "interval_localization"
+  },
+  "robustness_evaluation::robustness_slices.csv": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/cache/robustness_slices.csv",
+    "checksum": "1d17dcc7a5bde578c42376c504d9e5e7b38337976a274d3f2234512505a836ac",
+    "created_at": "2026-03-15T16:34:21.854697Z",
+    "stage": "robustness_evaluation"
+  },
+  "robustness_evaluation::rh_proxy_report.md": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/reports/rh_proxy_report.md",
+    "checksum": "15279ba53d0b1825413e2b56b6506906a3544c856a2f8e9c76d4817b9cc9dc28",
+    "created_at": "2026-03-15T16:34:21.868426Z",
+    "stage": "robustness_evaluation"
+  },
+  "submission_generation::submission.csv": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/submissions/submission.csv",
+    "checksum": "f173dda71e36a6903bc6ce73a6c944a97e123a896e055a0820d300b8b351c026",
+    "created_at": "2026-03-15T16:34:24.061121Z",
+    "stage": "submission_generation"
+  },
+  "final_reports::architecture_report.md": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/reports/architecture_report.md",
+    "checksum": "f62f351af9601215184785894044cbb83c62c6452cfe7094e400d63223d8d4c7",
+    "created_at": "2026-03-15T16:34:27.924634Z",
+    "stage": "final_reports"
+  },
+  "final_reports::performance_report.md": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/reports/performance_report.md",
+    "checksum": "43f839832f362f6ca44571357f480489c0c80d6b1109abe93b1e86c172034ec6",
+    "created_at": "2026-03-15T16:34:27.925230Z",
+    "stage": "final_reports"
+  },
+  "final_reports::self_heal_report.md": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/reports/self_heal_report.md",
+    "checksum": "1e8e68895635b9822ff62107a5599c436bf27835bef1e010550028d0945acf31",
+    "created_at": "2026-03-15T16:34:27.925754Z",
+    "stage": "final_reports"
+  },
+  "final_reports::final_run_report.md": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/reports/final_run_report.md",
+    "checksum": "17daadb3c63fd5cd61436e665b5eef56ea66082cb9cc0f8c38c86eab79f3574e",
+    "created_at": "2026-03-15T16:34:27.926284Z",
+    "stage": "final_reports"
+  },
+  "final_reports::window_localization_report.md": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/reports/window_localization_report.md",
+    "checksum": "2d6806f97144df033399b60ba6277f87db51b7b4417d8aeee9310045476bdeb6",
+    "created_at": "2026-03-15T16:34:27.927074Z",
+    "stage": "final_reports"
+  },
+  "robustness_evaluation::rh_avoidance_scores.csv": {
+    "path": "/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi/hydra_mulenet/artifacts/cache/rh_avoidance_scores.csv",
+    "checksum": "cb9b866fe84c156cf312d1e791b195046f890061dcfacd228eb7b9fa8669a40a",
+    "created_at": "2026-03-15T16:34:21.867731Z",
+    "stage": "robustness_evaluation"
+  }
+}

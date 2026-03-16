@@ -1,0 +1,27 @@
+{
+  "accounts.parquet": {
+    "rows": 160153,
+    "cols": 22
+  },
+  "customers.parquet": {
+    "rows": 159416,
+    "cols": 14
+  },
+  "train_labels.parquet": {
+    "rows": 96091,
+    "cols": 5
+  },
+  "test_accounts.parquet": {
+    "rows": 64062,
+    "cols": 1
+  },
+  "branch.parquet": {
+    "rows": 9000,
+    "cols": 9
+  },
+  "transactions": {
+    "files": 396,
+    "est_rows": 396000000,
+    "rows_per_file": 1000000
+  }
+}
