@@ -17,8 +17,8 @@ from typing import Any, Dict, List, Optional
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-BASE_DIR = Path("/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi")
-STATE_DIR = BASE_DIR / "hydra_mulenet" / "artifacts" / "state"
+BASE_DIR = Path(__file__).resolve().parents[1]
+STATE_DIR = BASE_DIR / "artifacts" / "state"
 
 PIPELINE_STATE_FILE = STATE_DIR / "pipeline_state.json"
 ARTIFACT_MANIFEST_FILE = STATE_DIR / "artifact_manifest.json"

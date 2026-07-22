@@ -12,8 +12,9 @@ from typing import Any, Dict, Optional
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-BASE_DIR = Path("/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi")
-CONFIG_DIR = BASE_DIR / "hydra_mulenet" / "configs"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+BASE_DIR = PROJECT_ROOT
+CONFIG_DIR = PROJECT_ROOT / "configs"
 
 # ---------------------------------------------------------------------------
 # Deep-merge helper
@@ -41,16 +42,16 @@ DEFAULTS: Dict[str, Any] = {
         "raw_data": str(BASE_DIR / "data" / "raw"),
         "transactions": str(BASE_DIR / "data" / "raw" / "transactions"),
         "transactions_additional": str(BASE_DIR / "data" / "raw" / "transactions_additional"),
-        "artifacts": str(BASE_DIR / "hydra_mulenet" / "artifacts"),
-        "state": str(BASE_DIR / "hydra_mulenet" / "artifacts" / "state"),
-        "cache": str(BASE_DIR / "hydra_mulenet" / "artifacts" / "cache"),
-        "features": str(BASE_DIR / "hydra_mulenet" / "artifacts" / "features"),
-        "models": str(BASE_DIR / "hydra_mulenet" / "artifacts" / "models"),
-        "oof": str(BASE_DIR / "hydra_mulenet" / "artifacts" / "oof"),
-        "preds": str(BASE_DIR / "hydra_mulenet" / "artifacts" / "preds"),
-        "submissions": str(BASE_DIR / "hydra_mulenet" / "artifacts" / "submissions"),
-        "reports": str(BASE_DIR / "hydra_mulenet" / "artifacts" / "reports"),
-        "logs": str(BASE_DIR / "hydra_mulenet" / "logs"),
+        "artifacts": str(BASE_DIR / "artifacts"),
+        "state": str(BASE_DIR / "artifacts" / "state"),
+        "cache": str(BASE_DIR / "artifacts" / "cache"),
+        "features": str(BASE_DIR / "artifacts" / "features"),
+        "models": str(BASE_DIR / "artifacts" / "models"),
+        "oof": str(BASE_DIR / "artifacts" / "oof"),
+        "preds": str(BASE_DIR / "artifacts" / "preds"),
+        "submissions": str(BASE_DIR / "artifacts" / "submissions"),
+        "reports": str(BASE_DIR / "artifacts" / "reports"),
+        "logs": str(BASE_DIR / "logs"),
     },
 
     # ── Data ───────────────────────────────────────────────────────────
@@ -224,6 +225,20 @@ class HydraConfig:
         self._cfg: Dict[str, Any] = copy.deepcopy(DEFAULTS)
         if overrides:
             self._cfg = _deep_merge(self._cfg, overrides)
+        self._normalise_paths()
+
+    def _normalise_paths(self) -> None:
+        """Resolve all configured paths once, relative to the project root."""
+        paths = self._cfg["paths"]
+        base = Path(paths.get("base_dir", PROJECT_ROOT)).expanduser()
+        if not base.is_absolute():
+            base = (PROJECT_ROOT / base).resolve()
+        paths["base_dir"] = str(base)
+        for key, value in list(paths.items()):
+            if key == "base_dir":
+                continue
+            candidate = Path(value).expanduser()
+            paths[key] = str(candidate if candidate.is_absolute() else base / candidate)
 
     # ------------------------------------------------------------------
     # Factory: load from YAML file
@@ -245,9 +260,23 @@ class HydraConfig:
                         loaded = yaml.safe_load(fh)
                     if isinstance(loaded, dict):
                         overrides = loaded
+                        # Older configs placed paths under ``data``. Preserve a
+                        # useful migration path instead of silently ignoring it.
+                        legacy_data = overrides.get("data", {})
+                        if "base_path" in legacy_data:
+                            overrides.setdefault("paths", {})["base_dir"] = legacy_data["base_path"]
+                        if "raw_path" in legacy_data:
+                            overrides.setdefault("paths", {})["raw_data"] = legacy_data["raw_path"]
+                        if "artifacts_path" in legacy_data:
+                            overrides.setdefault("paths", {})["artifacts"] = legacy_data["artifacts_path"]
                 except ImportError:
                     pass  # pyyaml not installed; use defaults
-        return cls(overrides=overrides)
+        config = cls(overrides=overrides)
+        artifacts = Path(config.paths["artifacts"])
+        for key in ("state", "cache", "features", "models", "oof", "preds", "submissions", "reports"):
+            if key not in overrides.get("paths", {}):
+                config._cfg["paths"][key] = str(artifacts / key)
+        return config
 
     @classmethod
     def from_defaults(cls) -> "HydraConfig":

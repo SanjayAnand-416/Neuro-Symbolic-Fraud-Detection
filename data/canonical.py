@@ -20,9 +20,9 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-BASE_PATH = Path("/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi")
+BASE_PATH = Path(__file__).resolve().parents[1]
 RAW_DIR = BASE_PATH / "data" / "raw"
-ARTIFACTS_DIR = BASE_PATH / "hydra_mulenet" / "artifacts"
+ARTIFACTS_DIR = BASE_PATH / "artifacts"
 CACHE_DIR = ARTIFACTS_DIR / "cache"
 
 REFERENCE_DATE = "2025-06-30"
@@ -40,7 +40,7 @@ class CanonicalDataModel:
     def __init__(self, base_path: Optional[Path] = None):
         self.base_path = base_path or BASE_PATH
         self.raw_dir = self.base_path / "data" / "raw"
-        self.artifacts_dir = self.base_path / "hydra_mulenet" / "artifacts"
+        self.artifacts_dir = self.base_path / "artifacts"
         self.cache_dir = self.artifacts_dir / "cache"
 
     # ------------------------------------------------------------------
@@ -540,7 +540,7 @@ if __name__ == "__main__":
         level=logging.INFO,
         format="%(asctime)s  %(levelname)-8s  %(name)s  %(message)s",
     )
-    from hydra_mulenet.data.ingestion import DataIngestion
+    from data.ingestion import DataIngestion
 
     ing = DataIngestion()
     conn = ing.connect_duckdb()

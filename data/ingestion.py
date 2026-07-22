@@ -17,9 +17,9 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-BASE_PATH = Path("/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi")
+BASE_PATH = Path(__file__).resolve().parents[1]
 RAW_DIR = BASE_PATH / "data" / "raw"
-ARTIFACTS_DIR = BASE_PATH / "hydra_mulenet" / "artifacts"
+ARTIFACTS_DIR = BASE_PATH / "artifacts"
 
 # Expected schemas: table_name -> list of expected columns
 EXPECTED_SCHEMAS: Dict[str, list] = {
@@ -83,7 +83,7 @@ class DataIngestion:
     def __init__(self, base_path: Optional[Path] = None):
         self.base_path = base_path or BASE_PATH
         self.raw_dir = self.base_path / "data" / "raw"
-        self.artifacts_dir = self.base_path / "hydra_mulenet" / "artifacts"
+        self.artifacts_dir = self.base_path / "artifacts"
         self.conn: Optional[duckdb.DuckDBPyConnection] = None
 
     # ------------------------------------------------------------------

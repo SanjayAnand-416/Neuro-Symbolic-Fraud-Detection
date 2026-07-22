@@ -4,9 +4,9 @@ hydra_mulenet.data
 Data ingestion, canonical model building, and leakage-safe splitting.
 """
 
-from hydra_mulenet.data.ingestion import DataIngestion
-from hydra_mulenet.data.canonical import CanonicalDataModel
-from hydra_mulenet.data.splits import LeakageSafeSplitter
+from .ingestion import DataIngestion
+from .canonical import CanonicalDataModel
+from .splits import LeakageSafeSplitter
 
 __all__ = [
     "DataIngestion",

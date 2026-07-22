@@ -20,8 +20,8 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-BASE_PATH = Path("/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi")
-ARTIFACTS_DIR = BASE_PATH / "hydra_mulenet" / "artifacts"
+BASE_PATH = Path(__file__).resolve().parents[1]
+ARTIFACTS_DIR = BASE_PATH / "artifacts"
 CACHE_DIR = ARTIFACTS_DIR / "cache"
 
 
@@ -35,7 +35,7 @@ class LeakageSafeSplitter:
 
     def __init__(self, base_path: Optional[Path] = None):
         self.base_path = base_path or BASE_PATH
-        self.artifacts_dir = self.base_path / "hydra_mulenet" / "artifacts"
+        self.artifacts_dir = self.base_path / "artifacts"
         self.cache_dir = self.artifacts_dir / "cache"
 
     # ------------------------------------------------------------------

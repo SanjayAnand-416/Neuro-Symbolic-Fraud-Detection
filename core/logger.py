@@ -16,8 +16,8 @@ from typing import Any, Dict, Optional
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-BASE_DIR = Path("/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi")
-LOG_DIR = BASE_DIR / "hydra_mulenet" / "logs"
+BASE_DIR = Path(__file__).resolve().parents[1]
+LOG_DIR = BASE_DIR / "logs"
 LOG_FILE = LOG_DIR / "hydra.log"
 
 # ---------------------------------------------------------------------------

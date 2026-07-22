@@ -20,8 +20,8 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-BASE_DIR = Path("/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi")
-STATE_DIR = BASE_DIR / "hydra_mulenet" / "artifacts" / "state"
+BASE_DIR = Path(__file__).resolve().parents[1]
+STATE_DIR = BASE_DIR / "artifacts" / "state"
 HEAL_HISTORY_FILE = STATE_DIR / "self_heal_history.json"
 
 DEFAULT_MAX_RETRIES_PER_TYPE = 3

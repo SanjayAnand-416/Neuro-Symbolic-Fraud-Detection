@@ -30,6 +30,45 @@ _mc = MetricsComputer()
 class RobustnessEvaluator:
     """Slice-level metrics and RH proxy computation."""
 
+    def adversarial_validation(
+        self, train_features: pd.DataFrame, test_features: pd.DataFrame, n_estimators: int = 200
+    ) -> Dict[str, Any]:
+        """Detect train/test drift using an OOF classifier, never in-sample AUC."""
+        if not _HAS_SKLEARN:
+            raise ImportError("scikit-learn is required for adversarial validation")
+        from sklearn.ensemble import HistGradientBoostingClassifier
+        from sklearn.model_selection import StratifiedKFold, cross_val_predict
+
+        cols = sorted(set(train_features.columns).intersection(test_features.columns))
+        if not cols:
+            raise ValueError("train and test features have no shared columns")
+        X = pd.concat([train_features[cols], test_features[cols]], ignore_index=True)
+        X = X.apply(pd.to_numeric, errors="coerce").fillna(0.0)
+        y = np.r_[np.zeros(len(train_features)), np.ones(len(test_features))]
+        cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+        model = HistGradientBoostingClassifier(max_iter=n_estimators, max_depth=3, random_state=42)
+        pred = cross_val_predict(model, X, y, cv=cv, method="predict_proba")[:, 1]
+        model.fit(X, y)
+        return {
+            "oof_auc": float(roc_auc_score(y, pred)),
+            "n_features": len(cols),
+            "feature_importance_available": False,
+            "warning": "Investigate drift when OOF AUC exceeds 0.60.",
+        }
+
+    def leave_one_group_out(
+        self, y_true: np.ndarray, y_score: np.ndarray, groups: pd.Series
+    ) -> pd.DataFrame:
+        """Report held-out-group score quality; groups with one class are skipped."""
+        rows = []
+        for group in sorted(groups.dropna().unique(), key=str):
+            mask = groups.to_numpy() == group
+            if mask.sum() < 2 or len(np.unique(y_true[mask])) < 2:
+                continue
+            rows.append({"group": str(group), "n_samples": int(mask.sum()),
+                         "auc": float(roc_auc_score(y_true[mask], y_score[mask]))})
+        return pd.DataFrame(rows)
+
     # ------------------------------------------------------------------
     # Slice metrics
     # ------------------------------------------------------------------

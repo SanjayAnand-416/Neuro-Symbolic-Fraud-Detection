@@ -2,11 +2,15 @@ seed: 42
 pipeline_name: "HYDRA-MuleNet"
 pipeline_version: "1.0.0"
 
+paths:
+  base_dir: "."
+  raw_data: "data/raw"
+  transactions: "data/raw/transactions"
+  transactions_additional: "data/raw/transactions_additional"
+  artifacts: "artifacts"
+  logs: "logs"
+
 data:
-  base_path: "."
-  raw_path: "data/raw"
-  artifacts_path: "hydra_mulenet/artifacts"
-  logs_path: "hydra_mulenet/logs"
   reference_date: "2025-06-30"
   duckdb_threads: 4
   duckdb_memory: "8GB"

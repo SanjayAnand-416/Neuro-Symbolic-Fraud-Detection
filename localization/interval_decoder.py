@@ -156,9 +156,10 @@ class IntervalDecoder:
         def _range_sum(s: int, e: int) -> float:
             return prefix[e + 1] - prefix[s]
 
-        # Restrict starts to top-20 peak positions for efficiency
-        n_candidates = min(20, T)
-        candidate_starts = np.argsort(curve)[-n_candidates:]
+        # Examine every feasible start.  The former top-20 peak shortcut
+        # missed gradual-onset windows and was not needed at this scale
+        # (O(T * max_window), with T normally 120).
+        candidate_starts = range(T)
 
         best_score = -np.inf
         best_start, best_end = 0, min(min_window - 1, T - 1)
@@ -375,6 +376,7 @@ class IntervalDecoder:
         (start_date_iso, end_date_iso)
         """
         ref = datetime.fromisoformat(reference_date)
-        start_date = ref - timedelta(days=lookback_days - start_idx)
-        end_date = ref - timedelta(days=lookback_days - end_idx)
+        # index ``lookback_days - 1`` is the reference day itself.
+        start_date = ref - timedelta(days=(lookback_days - 1) - start_idx)
+        end_date = ref - timedelta(days=(lookback_days - 1) - end_idx)
         return start_date.isoformat()[:10], end_date.isoformat()[:10]

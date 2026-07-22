@@ -18,7 +18,7 @@ import pandas as pd
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-BASE_DIR = Path("/Users/tejeshwarcdr/Desktop/IIT_Delhi/IIT_Delhi")
+BASE_DIR = Path(__file__).resolve().parents[1]
 
 STAGE_REGISTRY = [
     (0,  "workspace_inspection",        "Workspace Inspection"),
@@ -48,10 +48,10 @@ class HydraPipeline:
     """Orchestrates the full HYDRA-MuleNet pipeline."""
 
     def __init__(self, config=None, resume=True):
-        from hydra_mulenet.core.config import HydraConfig
-        from hydra_mulenet.core.logger import HydraLogger
-        from hydra_mulenet.core.checkpoint import CheckpointManager
-        from hydra_mulenet.core.self_heal import SelfHealManager
+        from core.config import HydraConfig
+        from core.logger import HydraLogger
+        from core.checkpoint import CheckpointManager
+        from core.self_heal import SelfHealManager
 
         self.cfg = config or HydraConfig.from_defaults()
         self.resume = resume
@@ -587,13 +587,15 @@ class HydraPipeline:
             fusion_train = fusion_train.merge(odf[['account_id',col]], on='account_id', how='left')
             fusion_test = fusion_test.merge(branch_test[bn][['account_id',col]], on='account_id', how='left')
 
-        # Rank-normalize
+        # Rank-normalize with a train-only empirical CDF. Combining train and
+        # test here is transductive leakage and invalidates OOF estimates.
         for bn in branch_oof:
             col = prob_col[bn]
-            all_vals = pd.concat([fusion_train[col], fusion_test[col]], ignore_index=True)
-            ranks = all_vals.rank(pct=True).values
-            n = len(fusion_train)
-            fusion_train[f'{col}_rank'] = ranks[:n]; fusion_test[f'{col}_rank'] = ranks[n:]
+            reference = np.sort(fusion_train[col].fillna(0).to_numpy(dtype=float))
+            fusion_train[f'{col}_rank'] = fusion_train[col].fillna(0).rank(pct=True)
+            fusion_test[f'{col}_rank'] = np.searchsorted(
+                reference, fusion_test[col].fillna(0).to_numpy(dtype=float), side='right'
+            ) / len(reference)
 
         # Disagreement features
         pcols = [prob_col[k] for k in branch_oof]
@@ -680,8 +682,8 @@ class HydraPipeline:
         6. Convert day indices back to timestamps
         """
         from datetime import timedelta
-        from hydra_mulenet.localization.interval_decoder import IntervalDecoder
-        from hydra_mulenet.localization.plausibility import PlausibilityFilter
+        from localization.interval_decoder import IntervalDecoder
+        from localization.plausibility import PlausibilityFilter
 
         try:
             from scipy.signal import savgol_filter

@@ -38,8 +38,10 @@ class SuspiciousnessCurveGenerator:
         "heuristic": 0.08,
         "daily_neural": 0.50,
         "event_neural": 0.22,
-        "start": 0.12,
-        "end": 0.08,
+        # Boundary probabilities are consumed by IntervalDecoder; adding them
+        # to a day-level suspiciousness curve changes their meaning.
+        "start": 0.0,
+        "end": 0.0,
     }
 
     # ------------------------------------------------------------------
