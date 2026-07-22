@@ -1,0 +1,28 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local data, generated experiment output, and model checkpoints
+data/raw/
+artifacts/cache/
+artifacts/features/
+artifacts/oof/
+artifacts/preds/
+artifacts/submissions/
+artifacts/state/
+artifacts/models/
+logs/
+*.log
+*.pkl
+*.pt
+*.ckpt
+
+# Local editor / OS files
+.DS_Store
+.idea/
+.vscode/
