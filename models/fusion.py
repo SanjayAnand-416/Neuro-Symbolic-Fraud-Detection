@@ -107,14 +107,15 @@ class FusionCalibration:
         test_feats.append(tests)
 
         # --- 2. Rank-normalised probabilities ---
-        # Compute ranks on train+test combined, then split
-        combined = np.vstack([oofs, tests])  # (N_trn + N_tst, 5)
-        for col in range(combined.shape[1]):
-            ranks = _rankdata(combined[:, col])
-            ranks = ranks / len(ranks)       # normalise to [0, 1]
-            combined[:, col] = ranks
-        train_feats.append(combined[:n_trn])
-        test_feats.append(combined[n_trn:])
+        # The test distribution must never influence train features.  Fit an
+        # empirical CDF on train scores and use it to transform test scores.
+        train_ranks = np.empty_like(oofs, dtype=np.float64)
+        test_ranks = np.empty_like(tests, dtype=np.float64)
+        for col in range(oofs.shape[1]):
+            train_ranks[:, col] = _rankdata(oofs[:, col]) / len(oofs)
+            test_ranks[:, col] = _empirical_cdf(oofs[:, col], tests[:, col])
+        train_feats.append(train_ranks)
+        test_feats.append(test_ranks)
 
         # --- 3. Pairwise absolute differences ---
         trn_pairs, tst_pairs = [], []
@@ -497,3 +498,12 @@ def _rankdata(arr: np.ndarray) -> np.ndarray:
             ranks[order[k]] = avg_rank
         i = j
     return ranks
+
+
+def _empirical_cdf(reference: np.ndarray, values: np.ndarray) -> np.ndarray:
+    """Map *values* through a train-only empirical CDF in [0, 1]."""
+    reference = np.sort(np.asarray(reference, dtype=np.float64))
+    values = np.asarray(values, dtype=np.float64)
+    if len(reference) == 0:
+        raise ValueError("reference scores must not be empty")
+    return np.searchsorted(reference, values, side="right") / len(reference)
