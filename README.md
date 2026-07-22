@@ -1,6 +1,13 @@
 # HYDRA-MuleNet / NSFD-Mule
 ## Neuro-Symbolic Fraud Detection for Robust Mule Account Detection
 
+> **Reproducibility status (July 2026):** the supported execution path is
+> `python run_hydra.py --config configs/default.yaml`. Install with
+> `pip install -e '.[dev,graph,boosters,deep-learning]'`, keep data in
+> `data/raw/`, and run `pytest` before training. Historical experiment reports
+> are retained for context only; do not compare their metrics until a run is
+> reproduced with the recorded configuration and leakage-safe validation.
+
 **Team Parachute**  
 **Hackathon:** Reserve Bank Innovation Hub x Tryst, IIT Delhi — MuleHunter Hackathon  
 **Institution:** Amrita Vishwa Vidyapeetham, Coimbatore  
@@ -595,6 +602,14 @@ source .venv/bin/activate   # Mac/Linux
 pip install -r requirements.txt
 ```
 
+For development and the optional graph/deep-learning branches, use the pinned
+project extras instead:
+
+```bash
+pip install -e '.[dev,graph,boosters,deep-learning]'
+pytest
+```
+
 ## 2. Data Preparation
 Place the required competition data inside `data/raw/`.
 
@@ -610,6 +625,12 @@ Run the main robust pipeline:
 
 ```bash
 python run_pipeline.py
+```
+
+The supported, modular entrypoint is:
+
+```bash
+python run_hydra.py --config configs/default.yaml --no-resume
 ```
 
 Or use the modular shell wrapper:
@@ -702,4 +723,3 @@ This README is a repository-ready synthesis of the project report and architectu
 - results,
 - red-herring robustness,
 - future research direction.
-
