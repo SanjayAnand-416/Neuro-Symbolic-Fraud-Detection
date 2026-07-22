@@ -9,15 +9,13 @@ import os
 # Ensure project root is on path
 PROJECT_ROOT = os.path.abspath(os.path.dirname(__file__))
 if PROJECT_ROOT not in sys.path:
-    # We want to be able to import 'core' etc. directly or as 'hydra_mulenet.core'
+    # Allow direct execution from a source checkout.
     sys.path.insert(0, PROJECT_ROOT)
-    # Also add parent to allow 'import hydra_mulenet'
-    sys.path.insert(0, os.path.dirname(PROJECT_ROOT))
 
 
 def main():
     parser = argparse.ArgumentParser(description='HYDRA-MuleNet Pipeline')
-    parser.add_argument('--config', type=str, default='hydra_mulenet/configs/default.yaml',
+    parser.add_argument('--config', type=str, default='configs/default.yaml',
                         help='Path to config YAML file')
     parser.add_argument('--resume', action='store_true', default=True,
                         help='Resume from checkpoint (default: True)')
@@ -30,8 +28,8 @@ def main():
     args = parser.parse_args()
 
     # Import after path setup
-    from hydra_mulenet.core.config import HydraConfig
-    from hydra_mulenet.core.pipeline import HydraPipeline
+    from core.config import HydraConfig
+    from core.pipeline import HydraPipeline
 
     # Load config
     config = HydraConfig.from_yaml(args.config)

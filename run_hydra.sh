@@ -15,12 +15,9 @@ echo "============================================================"
 
 cd "$PROJECT_DIR"
 
-# Install dependencies
-echo "[HYDRA] Installing dependencies..."
-pip install -q duckdb pandas numpy scikit-learn lightgbm pyarrow pyyaml matplotlib seaborn tqdm scipy 2>/dev/null || true
-pip install -q xgboost catboost 2>/dev/null || echo "[HYDRA] Optional: xgboost/catboost not available, will use fallbacks"
-pip install -q torch 2>/dev/null || echo "[HYDRA] Optional: PyTorch not available, will use LightGBM fallbacks for temporal/event branches"
-pip install -q networkx 2>/dev/null || echo "[HYDRA] Optional: NetworkX not available, will use DuckDB-only graph features"
+# Dependencies are deliberately installed outside this runner so executions
+# are reproducible and do not silently alter the environment.
+echo "[HYDRA] Install first: pip install -e '.[dev,graph,boosters,deep-learning]'"
 
 # Create artifact directories
 mkdir -p artifacts/{cache,features,models,oof,preds,submissions,reports,state}
